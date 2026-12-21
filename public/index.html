@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shamir share curves</title>
+  <meta name="description" content="See how Shamir secret sharing works for any k of n: collect shares and watch which curves still fit.">
+  <link rel="icon" href="art/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/AtkinsonHyperlegibleNext-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Shamir share curves</h1>
+    <img class="pencil" src="art/pencil-green.svg" width="184" height="28" alt="">
+    <p>A secret is hidden where a curve crosses x&nbsp;=&nbsp;0. Each share is one point on that curve, and each share has an owner. Ask the owners for their shares and see which curves are still possible.</p>
+  </header>
+
+  <main>
+    <section class="sheet chart" aria-label="Chart">
+      <img class="tape" src="art/tape-dots.svg" width="90" height="27" alt="">
+      <svg id="chart" viewBox="0 0 800 470" role="img" aria-labelledby="status"></svg>
+      <div class="owners" id="owners" role="group" aria-label="Share owners"></div>
+      <div class="bulk">
+        <button type="button" id="collectAll">Ask everyone</button>
+        <button type="button" id="clear">Give all shares back</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="readout" id="readout"></dl>
+    </section>
+
+    <aside class="sheet controls" aria-label="Settings">
+      <div class="field">
+        <label for="k">Shares needed (k) <output id="kOut" for="k"></output></label>
+        <input type="range" id="k" min="2" max="8" step="1">
+        <p class="hint" id="degreeHint"></p>
+      </div>
+      <div class="field">
+        <label for="n">Share owners (n) <output id="nOut" for="n"></output></label>
+        <input type="range" id="n" min="2" max="10" step="1">
+      </div>
+      <div class="field">
+        <label for="secret">Secret <output id="secretOut" for="secret"></output></label>
+        <input type="range" id="secret" min="0" max="96" step="1">
+      </div>
+      <button type="button" id="majority">Set k to a majority of n</button>
+      <button type="button" id="reseed">New curve, new owners</button>
+
+      <fieldset class="field">
+        <legend>Numbers used</legend>
+        <label class="radio"><input type="radio" name="mode" id="modeReal" value="real"> Real numbers</label>
+        <label class="radio"><input type="radio" name="mode" id="modeField" value="field"> Modulo 97</label>
+        <p class="hint" id="modeHint"></p>
+      </fieldset>
+
+      <label class="radio"><input type="checkbox" id="show"> Show the real curve before it is known</label>
+
+      <ul class="key">
+        <li><i class="swatch real"></i>The real curve, once k shares pin it down</li>
+        <li><i class="swatch real dashed"></i>The real curve, still unknown to the owners</li>
+        <li><i class="swatch fan"></i>Other curves that fit the collected shares</li>
+      </ul>
+    </aside>
+  </main>
+
+  <p class="note" id="note"></p>
+
+  <footer>
+    <a href="https://noii.cat">noii.cat</a> · Sans Self
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

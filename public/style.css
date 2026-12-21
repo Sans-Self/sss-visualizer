@@ -1,0 +1,378 @@
+/* Colours from the Sans Self palette. Departure Mono is drawn on an 11px grid,
+   so its sizes are multiples of 11 and sprites scale by whole pixels. */
+@font-face {
+  font-family: "Departure Mono";
+  src: url("fonts/DepartureMono-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/AtkinsonHyperlegibleNext-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/AtkinsonHyperlegibleNext-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --ink: #2a2630;
+  --paper: #f6f4ef;
+  --sheet: #fff;
+  --grid: #dddccc;
+  --muted: #5d5f4b;
+  --green: #1f6e50;   /* the real curve and the secret */
+  --red: #c96550;     /* curves that still fit */
+  --red-wash: #ffcfb5;
+  --cobalt: #4e5893;  /* shares */
+  --pixel: "Departure Mono", ui-monospace, monospace;
+  --body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+  max-width: 76rem;
+  color: var(--ink);
+  background: var(--paper)
+    radial-gradient(var(--grid) 1.5px, transparent 1.5px) 0 0 / 22px 22px;
+  font: 17px/1.5 var(--body);
+}
+
+header {
+  margin-bottom: 2.5rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  color: var(--green);
+  font: 22px/1.5 var(--pixel);
+}
+
+header p {
+  max-width: 62ch;
+  margin: 1rem 0 0;
+}
+
+.pencil {
+  display: block;
+  image-rendering: pixelated;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 2rem;
+  align-items: start;
+}
+
+.sheet {
+  position: relative;
+  min-width: 0;
+  padding: 1.25rem;
+  background: var(--sheet);
+  outline: 3px solid var(--ink);
+}
+
+.tape {
+  position: absolute;
+  top: -14px;
+  left: calc(50% - 45px);
+  image-rendering: pixelated;
+}
+
+.chart,
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Share owners: a button per owner, pressed once their share is collected. */
+.owners,
+.bulk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button,
+.owner {
+  padding: 6px 10px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  font: 11px/1.5 var(--pixel);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--grid);
+}
+
+.owner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 62px;
+}
+
+.owner svg {
+  width: 39px;
+  height: 54px;
+  filter: grayscale(1) opacity(0.45);
+}
+
+.owner[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--cobalt);
+}
+
+.owner[aria-pressed="true"] svg {
+  filter: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+.status {
+  max-width: 68ch;
+  margin: 0;
+}
+
+.status strong {
+  font-weight: 600;
+}
+
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 0;
+  color: var(--muted);
+  font: 11px/2 var(--pixel);
+}
+
+.readout div {
+  display: flex;
+  gap: 8px;
+}
+
+.readout dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field > label,
+legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  font-weight: 600;
+}
+
+output {
+  color: var(--green);
+  font: 22px/1 var(--pixel);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--green);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--green);
+}
+
+.field > .radio,
+.radio {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  align-items: baseline;
+  font-weight: 400;
+}
+
+.hint,
+.note,
+.key {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.hint {
+  margin: 0;
+}
+
+.key {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.key li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.swatch {
+  flex: none;
+  width: 22px;
+  border-top: 3px solid var(--green);
+}
+
+.swatch.dashed {
+  border-top-style: dashed;
+}
+
+.swatch.fan {
+  border-top-color: var(--red);
+}
+
+.note {
+  max-width: 68ch;
+  margin: 2rem 0 0;
+}
+
+footer {
+  margin-top: 3rem;
+  font: 11px/1.5 var(--pixel);
+}
+
+footer a {
+  color: var(--green);
+}
+
+/* Chart parts, drawn by app.js. */
+.gridline {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+
+.axis {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.tick {
+  fill: var(--muted);
+  font: 11px var(--pixel);
+}
+
+.fan-curve {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+
+.fan-dot {
+  fill: var(--red);
+}
+
+.real-curve {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3;
+}
+
+.real-curve.unknown {
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  opacity: 0.6;
+}
+
+.share {
+  fill: var(--sheet);
+  stroke: var(--cobalt);
+  stroke-width: 3;
+  cursor: pointer;
+}
+
+.share.held {
+  fill: var(--cobalt);
+}
+
+.secret {
+  fill: var(--green);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.secret.unknown {
+  fill: var(--sheet);
+  stroke: var(--green);
+  stroke-dasharray: 3 3;
+}
+
+.band {
+  fill: var(--red-wash);
+}
+
+.field-dot {
+  fill: var(--muted);
+  opacity: 0.5;
+}
+
+.label {
+  fill: var(--ink);
+  font: 11px var(--pixel);
+}
+
+.label.fan {
+  fill: #8f4341;
+}
+
+@media (max-width: 54rem) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 36rem) {
+  h1 {
+    font-size: 33px;
+  }
+}
+
+@media (min-width: 60rem) {
+  h1 {
+    font-size: 44px;
+  }
+}
