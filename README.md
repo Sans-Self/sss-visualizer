@@ -22,6 +22,9 @@ python3 -m http.server --directory public
 `./deploy.sh` publishes it. The gateway that serves it is `platform/sites` in
 Sans-Self/Infrastructure.
 
-The pencil, the mini and the palette come from Sans-Self/Documents (`Brand/`), the tape
-from Plakboek. Departure Mono and Atkinson Hyperlegible Next are under the
-OFL; their licences sit next to the fonts.
+## Licence
+
+The code is under the MIT licence (`LICENSE`). The pixel art is not: the mini
+in `public/minis.js` and the files in `public/art/` are Sans Self's own
+drawings and stay all rights reserved. Departure Mono and Atkinson Hyperlegible
+Next are under the OFL; their licences sit next to the fonts.
