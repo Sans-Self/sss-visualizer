@@ -1,28 +1,49 @@
-// Small pixel people for the share owners, generated from a seed so the same
-// seed always gives the same crowd. Colours are steps of the Sans Self palette.
+// The share owners: the mini from the Sans Self logo, with the coat and the
+// hair recoloured from a seed, so the same seed always gives the same crowd.
+// Colours are steps of the Sans Self palette.
 
-const INK = '#2a2630';
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
-const SKIN = ['#ffcfb5', '#ebd8b8', '#d1a977', '#ac7b48', '#7e5235', '#ffcdc3'];
-const HAIR = ['#4c3025', '#7e5235', '#c7a026', '#8f4341', '#a5b3c0', '#9673bd', '#33393e', '#c16870', '#388fc3'];
-const LEGS = ['#33393e', '#273854', '#4c3025', '#393351'];
-
-// Coats as [light, shadow]. No green coat: that one is taken.
-const COATS = [
-  ['#c96550', '#8f4341'],
-  ['#c7a026', '#9d7120'],
-  ['#388fc3', '#33608e'],
-  ['#c16870', '#874658'],
-  ['#9673bd', '#665189'],
-  ['#6783cf', '#4e5893'],
-  ['#848a6f', '#5d5f4b'],
-  ['#ac7b48', '#7e5235'],
+// The sprite, 13 by 15 pixels, one path per colour. `role` names the parts
+// that take a generated colour; the rest keep the colour they were drawn in.
+const SPRITE = [
+  { fill: '#2a2630', d: 'M3 0h7v1h-7zM2 1h1v1h-1zM10 1h1v1h-1zM2 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM11 3h1v1h-1zM1 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM12 5h1v1h-1zM0 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM12 6h1v1h-1zM0 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM12 8h1v1h-1zM1 9h2v1h-2zM10 9h2v1h-2zM2 10h1v1h-1zM10 10h1v1h-1zM2 11h1v1h-1zM10 11h1v1h-1zM2 12h1v1h-1zM6 12h1v1h-1zM10 12h1v1h-1zM3 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM4 14h2v1h-2zM7 14h2v1h-2z' },
+  { role: 'hair', d: 'M3 1h1v1h-1zM5 1h5v1h-5zM3 2h2v1h-2zM6 2h2v1h-2zM9 2h1v1h-1zM2 3h3v1h-3zM8 3h3v1h-3zM2 4h2v1h-2zM9 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM9 5h3v1h-3zM1 6h1v1h-1zM3 6h1v1h-1zM9 6h3v1h-3zM1 7h2v1h-2zM10 7h2v1h-2zM1 8h2v1h-2zM10 8h2v1h-2z' },
+  { role: 'hairLight', d: 'M4 1h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM10 4h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1z' },
+  { fill: '#ebd8b8', d: 'M5 3h3v1h-3zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM4 5h5v1h-5zM3 10h1v1h-1zM9 10h1v1h-1z' },
+  { fill: '#323555', d: 'M5 4h1v1h-1zM7 4h1v1h-1z' },
+  { fill: '#f6f4ef', d: 'M4 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1z' },
+  { role: 'coat', d: 'M3 8h7v1h-7zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM5 10h3v1h-3z' },
+  { role: 'coatShade', d: 'M4 9h1v1h-1zM8 9h1v1h-1zM4 10h1v1h-1zM8 10h1v1h-1z' },
+  { role: 'coatDark', d: 'M6 9h1v1h-1z' },
+  { fill: '#4e5893', d: 'M3 11h7v1h-7zM3 12h3v1h-3zM7 12h3v1h-3z' },
+  { fill: '#7a8896', d: 'M4 13h2v1h-2zM7 13h2v1h-2z' },
 ];
 
-const HAIRSTYLES = ['short', 'long', 'bun', 'beanie', 'cropped'];
+// Coats as [light, shade, dark]. No green coat: that one is taken.
+const COATS = [
+  ['#f09874', '#c96550', '#8f4341'],
+  ['#f2cc6d', '#c7a026', '#9d7120'],
+  ['#67bde6', '#388fc3', '#33608e'],
+  ['#eb9792', '#c16870', '#874658'],
+  ['#c99edf', '#9673bd', '#665189'],
+  ['#9fabf5', '#6783cf', '#4e5893'],
+  ['#b2b49a', '#848a6f', '#5d5f4b'],
+  ['#d1a977', '#ac7b48', '#7e5235'],
+];
 
-const WIDTH = 13;
-const HEIGHT = 18;
+// Hair as [dark, light].
+const HAIR = [
+  ['#4c3025', '#7e5235'],
+  ['#7e5235', '#ac7b48'],
+  ['#9d7120', '#c7a026'],
+  ['#8f4341', '#c96550'],
+  ['#33393e', '#555f69'],
+  ['#7a8896', '#a5b3c0'],
+  ['#665189', '#9673bd'],
+  ['#874658', '#c16870'],
+  ['#33608e', '#388fc3'],
+];
 
 export function seededRandom(seed) {
   let a = seed >>> 0;
@@ -34,81 +55,22 @@ export function seededRandom(seed) {
   };
 }
 
-function miniPixels(seed) {
+export function miniSvg(seed) {
   const random = seededRandom(seed);
   const pick = (list) => list[Math.floor(random() * list.length)];
+  const [coat, coatShade, coatDark] = pick(COATS);
+  const [hair, hairLight] = pick(HAIR);
+  const colours = { coat, coatShade, coatDark, hair, hairLight };
 
-  const skin = pick(SKIN);
-  const hair = pick(HAIR);
-  const [coat, coatShadow] = pick(COATS);
-  const [hat] = pick(COATS);
-  const legs = pick(LEGS);
-  const style = pick(HAIRSTYLES);
-
-  const pixels = new Map();
-  const paint = (x0, x1, y0, y1, colour) => {
-    for (let y = y0; y <= y1; y++) {
-      for (let x = x0; x <= x1; x++) pixels.set(x + ',' + y, colour);
-    }
-  };
-
-  paint(3, 9, 3, 9, skin);
-  paint(3, 9, 10, 14, coat);
-  paint(9, 9, 10, 14, coatShadow);
-  paint(2, 2, 11, 13, coat);
-  paint(10, 10, 11, 13, coatShadow);
-  paint(4, 5, 15, 16, legs);
-  paint(7, 8, 15, 16, legs);
-
-  if (style === 'cropped') {
-    paint(3, 9, 3, 3, hair);
-  } else if (style === 'beanie') {
-    paint(3, 9, 3, 5, hat);
-    paint(6, 6, 2, 2, hat);
-  } else {
-    paint(3, 9, 3, 4, hair);
-    paint(3, 3, 5, 5, hair);
-    paint(9, 9, 5, 5, hair);
-    if (style === 'long') {
-      paint(2, 2, 4, 9, hair);
-      paint(10, 10, 4, 9, hair);
-    }
-    if (style === 'bun') paint(5, 7, 1, 2, hair);
-  }
-
-  paint(5, 5, 7, 7, INK);
-  paint(7, 7, 7, 7, INK);
-
-  return pixels;
-}
-
-// Every empty pixel that touches a painted one becomes outline.
-function withOutline(pixels) {
-  const outlined = new Map(pixels);
-  for (const key of pixels.keys()) {
-    const [x, y] = key.split(',').map(Number);
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const neighbour = (x + dx) + ',' + (y + dy);
-      if (!pixels.has(neighbour)) outlined.set(neighbour, INK);
-    }
-  }
-  return outlined;
-}
-
-export function miniSvg(seed) {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', `0 0 ${WIDTH} ${HEIGHT}`);
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 13 15');
   svg.setAttribute('shape-rendering', 'crispEdges');
   svg.setAttribute('aria-hidden', 'true');
-  for (const [key, colour] of withOutline(miniPixels(seed))) {
-    const [x, y] = key.split(',');
-    const pixel = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    pixel.setAttribute('x', x);
-    pixel.setAttribute('y', y);
-    pixel.setAttribute('width', 1);
-    pixel.setAttribute('height', 1);
-    pixel.setAttribute('fill', colour);
-    svg.append(pixel);
+  for (const { fill, role, d } of SPRITE) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('fill', fill ?? colours[role]);
+    path.setAttribute('d', d);
+    svg.append(path);
   }
   return svg;
 }
