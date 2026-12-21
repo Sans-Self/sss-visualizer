@@ -329,6 +329,17 @@ footer a {
   fill: var(--cobalt);
 }
 
+.share-mini {
+  cursor: pointer;
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.share-mini.held {
+  filter: none;
+  opacity: 1;
+}
+
 .secret {
   fill: var(--green);
   stroke: var(--ink);

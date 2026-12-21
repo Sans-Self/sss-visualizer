@@ -130,8 +130,26 @@ function square(className, cx, cy, size) {
   return svgElement('rect', { class: className, x: cx - size / 2, y: cy - size / 2, width: size, height: size });
 }
 
-function shareMarker(index, cx, cy, size) {
+const ownerSeed = (index) => state.seed * 131 + index * 7919;
+
+function shareSquare(index, cx, cy, size) {
   const marker = square('share' + (state.held.includes(index) ? ' held' : ''), cx, cy, size);
+  marker.addEventListener('click', () => toggleShare(index));
+  return marker;
+}
+
+// The owner stands on their own point of the curve, two screen pixels per
+// sprite pixel.
+function shareMini(index, cx, cy) {
+  const mini = miniSvg(ownerSeed(index));
+  const width = 26;
+  const height = 30;
+  mini.setAttribute('x', cx - width / 2);
+  mini.setAttribute('y', cy - height / 2);
+  mini.setAttribute('width', width);
+  mini.setAttribute('height', height);
+  const marker = svgElement('g', { class: 'share-mini' + (state.held.includes(index) ? ' held' : '') });
+  marker.append(mini);
   marker.addEventListener('click', () => toggleShare(index));
   return marker;
 }
@@ -186,7 +204,7 @@ function drawReal(svg) {
     svg.append(square('secret' + (known ? '' : ' unknown'), toX(0), toY(secret), 14));
     svg.append(svgElement('text', { class: 'label', x: toX(0) + 14, y: toY(secret) - 12 }, known ? `secret = ${secret}` : 'real secret'));
   }
-  for (let i = 1; i <= n; i++) svg.append(shareMarker(i, toX(i), toY(real(i)), 13));
+  for (let i = 1; i <= n; i++) svg.append(shareMini(i, toX(i), toY(real(i))));
 
   return known ? interpolate(held.slice(0, k).map((i) => [i, real(i)]), 0).toFixed(3) : null;
 }
@@ -217,7 +235,8 @@ function drawField(svg) {
     svg.append(square('secret' + (known ? '' : ' unknown'), toX(0), toY(secret), 12));
     svg.append(svgElement('text', { class: 'label', x: toX(0) + 16, y: toY(secret) + (secret > 85 ? 30 : -12) }, known ? `secret = ${secret}` : 'real secret'));
   }
-  for (let i = 1; i <= n; i++) svg.append(shareMarker(i, toX(i), toY(fieldValue(coefficients, i)), 10));
+  // Neighbouring shares sit closer together here than a mini is wide.
+  for (let i = 1; i <= n; i++) svg.append(shareSquare(i, toX(i), toY(fieldValue(coefficients, i)), 10));
 
   return known ? String(fieldSecret(held.slice(0, k).map((i) => [i, fieldValue(coefficients, i)]))) : null;
 }
@@ -236,7 +255,7 @@ function ownerButton(index) {
   button.type = 'button';
   button.className = 'owner';
   button.setAttribute('aria-pressed', state.held.includes(index));
-  button.append(miniSvg(state.seed * 131 + index * 7919), `Share ${index}`);
+  button.append(miniSvg(ownerSeed(index)), `Share ${index}`);
   button.addEventListener('click', () => toggleShare(index));
   return button;
 }
